@@ -1,0 +1,29 @@
+# Local-only settings. Run the app from this folder so Streamlit picks this file up.
+[server]
+address = "127.0.0.1"        # only reachable from this computer
+headless = false
+fileWatcherType = "none"
+runOnSave = false
+
+[browser]
+gatherUsageStats = false     # no telemetry
+
+[client]
+toolbarMode = "viewer"
+
+# The app opens in dark mode (the sidebar's Appearance switch changes it while it runs).
+[theme]
+base = "dark"
+primaryColor = "#7B67D9"
+
+[theme.dark]
+primaryColor = "#7B67D9"
+backgroundColor = "#14121C"
+secondaryBackgroundColor = "#1E1B2B"
+textColor = "#ECE9F5"
+
+[theme.light]
+primaryColor = "#5340A5"
+backgroundColor = "#F7F6FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1F1B2E"
