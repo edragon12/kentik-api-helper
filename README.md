@@ -39,6 +39,17 @@ Dropdowns (plans, sites, devices, labels) are filled live from *your* Kentik ten
 
 ---
 
+## Screenshots
+
+The **Add a device** screen in both themes. Dark mode is the default. Both images use example data (a sample device and a masked token), not a live tenant.
+
+| Dark mode (default) | Light mode |
+|:---:|:---:|
+| ![Kentik API Helper in dark mode (the default): the Add a device form filled with example data for device aux_edge_rtr01, and a preview of the POST that would be sent, with the API token masked.](screenshot-dark.png) | ![Kentik API Helper in light mode: the same Add a device form with example data for device aux_edge_rtr01, and a preview of the POST that would be sent, with the API token masked.](screenshot-light.png) |
+| *Dark mode (default). Example data.* | *Light mode. Example data.* |
+
+---
+
 ## 1. Set up
 
 You need Python 3.9 or newer and an internet connection. Nothing else.
