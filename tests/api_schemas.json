@@ -1,0 +1,1778 @@
+{
+ "_source": "kentik/api-schema-public openapiv3 (device v202504beta2, site v202509, label v202210)",
+ "components": {
+  "device": {
+   "DeviceServiceUpdateDeviceBody": {
+    "properties": {
+     "device": {
+      "properties": {
+       "cdnAttr": {
+        "description": "CDN attributes (cdn_attr) - If this is a DNS server, you can contribute its queries to Kentik's CDN attribution database. Valid values: \"Y\" or \"N\". ** cdn_attr is required when the device subtype's parent type is \"host-nprobe-dns-www\"",
+        "type": "string"
+       },
+       "deviceAlert": {
+        "description": "Device alert - The device alert endpoint URL.",
+        "type": "string"
+       },
+       "deviceBgpCredentialName": {
+        "description": "BGP Credential Name (device_bgp_credential_name) - Unsupported Field. Use device_bgp_password instead.",
+        "type": "string"
+       },
+       "deviceBgpFlowspec": {
+        "description": "BGP Flowspec Compatibility (device_bgp_flowspec) - Toggle BGP Flowspec Compatibility for device.",
+        "type": "boolean"
+       },
+       "deviceBgpNeighborAsn": {
+        "description": "Your ASN (device_bgp_neighbor_asn) - The valid AS number (ASN) of the autonomous system that this device belongs to. ** device_bgp_neighbor_asn is required when device_bgp_type is set to \"device\"",
+        "type": "string"
+       },
+       "deviceBgpNeighborIp": {
+        "description": "Your IPv4 peering address (device_bgp_neighbor_ip) - A valid IPv4 address to use for peering with the device. ** An IPv4 and/or IPv6 peering address is required when device_bgp_type is set to \"device\"",
+        "type": "string"
+       },
+       "deviceBgpNeighborIp6": {
+        "description": "Your IPv6 peering address (device_bgp_neighbor_ip6) - A valid IPv6 address to use for peering with the device. ** An IPv4 and/or IPv6 peering address is required when device_bgp_type is set to \"device\"",
+        "type": "string"
+       },
+       "deviceBgpPassword": {
+        "description": "BGP md5 password (device_bgp_password) - Optional BGP MD5 password (shared authentication password for BGP peering). Valid characters: printable ASCII excluding space and question mark. Length: 32. device_bgp_password is optional when device_bgp_type is set to \"device\"",
+        "type": "string"
+       },
+       "deviceBgpType": {
+        "description": "BGP (device_bgp_type) - Device bgp type. Valid values: \"none\" (use generic IP/ASN mapping), \"device\" (peer with the device itself), \"other_device\" (share routing table of existing peered device)",
+        "type": "string"
+       },
+       "deviceDescription": {
+        "description": "Description (device_description) - The device description. Valid characters: any. Length: max=128.",
+        "type": "string"
+       },
+       "deviceName": {
+        "description": "Device name (device_name) - The name of the device. Valid characters: alphanumeric and underscores. Length: min=4, max=60.",
+        "type": "string"
+       },
+       "deviceSampleRate": {
+        "description": "Sample rate (device_sample_rate) - The rate at which the device is sampling flows. Valid values: integer bigger than 1. Recommended rate varies depending on flow volume; see https://kb.kentik.com/Ab02.htm#Ab02-Flow_Sampling. ** device_sample_rate is required when the device subtype's parent type is \"router\"",
+        "format": "double",
+        "type": "number"
+       },
+       "deviceSnmpCommunity": {
+        "description": "SNMP community (device_snmp_community) - The SNMP community to use when polling the device. device_snmp_community is ignored unless the device subtype's parent type is \"router\"",
+        "type": "string"
+       },
+       "deviceSnmpIp": {
+        "description": "Device SNMP IP (device_snmp_ip) - The SNMP IP to use when polling the device. device_snmp_ip is ignored unless the device subtype's parent type is \"router\"",
+        "type": "string"
+       },
+       "deviceSnmpV3Conf": {
+        "$ref": "#/components/schemas/v202504beta2DeviceSnmpV3Conf"
+       },
+       "deviceSubtype": {
+        "description": "Device subtype (device_subtype) - The device subtype.",
+        "type": "string"
+       },
+       "flowSnmpCredentialName": {
+        "description": "Snmp Credential Name (flow_snmp_credential_name) - Optional Credential Name (Credential for Flow Snmp peering). Valid characters: alphanumeric. Length: 32.",
+        "type": "string"
+       },
+       "minimizeSnmp": {
+        "description": "SNMP polling (minimize_snmp) - The interval at which SNMP will be polled. If \"false\" (Standard), interface counter will be polled every 10 minutes and interface description every 30 minutes. If \"true\" (Minimum) (Minimum), interface counter won't be polled and interface description will be polled every 6 hours. ** minimize_snmp is required when the device subtype's parent type is \"router\"",
+        "type": "boolean"
+       },
+       "monitoringTemplateId": {
+        "description": "Monitoring template - The ID of the monitoring template assigned to this device.",
+        "format": "int64",
+        "type": "integer"
+       },
+       "nms": {
+        "$ref": "#/components/schemas/v202504beta2DeviceNmsConfig"
+       },
+       "planId": {
+        "description": "Plan (plan_id) - The ID of the plan to which this device is assigned. Available plan(s) can be found via the Plans API. Valid value: integer.",
+        "format": "int64",
+        "type": "integer"
+       },
+       "sendingIps": {
+        "description": "Device ip (sending_ips) - Array containing one or more IP address(es), from which the device is sending flow. ** sending_ips is required when the device subtype's parent type is \"router\"",
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       "siteId": {
+        "description": "Site (site_id) - The ID of the site (if any) to which this device is assigned. Site IDs are system generated when a site is created. Valid value: integer.",
+        "format": "int64",
+        "type": "integer"
+       },
+       "useBgpDeviceId": {
+        "description": "Select master BGP device (use_bgp_device_id) - The ID of the device whose BGP table should be shared with this device. ** use_bgp_device_id is required when device_bgp_type is set to \"other_device\"). Valid value: a system-generated device_id",
+        "type": "string"
+       }
+      },
+      "title": "DeviceConcise",
+      "type": "object"
+     }
+    },
+    "required": [
+     "device"
+    ],
+    "title": "UpdateDeviceRequest",
+    "type": "object"
+   },
+   "DeviceServiceUpdateDeviceLabelsBody": {
+    "properties": {
+     "labels": {
+      "description": "List of labels to be added to the device",
+      "items": {
+       "$ref": "#/components/schemas/v202504beta2LabelConcise"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "labels"
+    ],
+    "title": "UpdateDeviceLabelsRequest",
+    "type": "object"
+   },
+   "devicev202504beta2Label": {
+    "properties": {
+     "cdate": {
+      "description": "Label creation date (UTC)",
+      "format": "date-time",
+      "type": "string"
+     },
+     "color": {
+      "description": "Label color",
+      "type": "string"
+     },
+     "companyId": {
+      "description": "Company ID",
+      "type": "string"
+     },
+     "description": {
+      "description": "Label description",
+      "type": "string"
+     },
+     "edate": {
+      "description": "Label end date (UTC)",
+      "format": "date-time",
+      "type": "string"
+     },
+     "id": {
+      "description": "Label ID",
+      "type": "string"
+     },
+     "name": {
+      "description": "Label name",
+      "type": "string"
+     },
+     "order": {
+      "description": "Label order",
+      "type": "string"
+     },
+     "pivotDeviceId": {
+      "description": "Pivot device ID",
+      "type": "string"
+     },
+     "pivotLabelId": {
+      "description": "Pivot label ID",
+      "type": "string"
+     },
+     "userId": {
+      "description": "User ID",
+      "type": "string"
+     }
+    },
+    "title": "Label",
+    "type": "object"
+   },
+   "protobufAny": {
+    "additionalProperties": {},
+    "properties": {
+     "@type": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "rpcStatus": {
+    "properties": {
+     "code": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "details": {
+      "items": {
+       "$ref": "#/components/schemas/protobufAny"
+      },
+      "type": "array"
+     },
+     "message": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "v202504beta2CreateDeviceRequest": {
+    "properties": {
+     "device": {
+      "$ref": "#/components/schemas/v202504beta2DeviceConcise"
+     }
+    },
+    "required": [
+     "device"
+    ],
+    "title": "CreateDeviceRequest",
+    "type": "object"
+   },
+   "v202504beta2CreateDeviceResponse": {
+    "properties": {
+     "device": {
+      "$ref": "#/components/schemas/v202504beta2DeviceDetailed"
+     }
+    },
+    "title": "CreateDeviceResponse",
+    "type": "object"
+   },
+   "v202504beta2CreateDevicesRequest": {
+    "properties": {
+     "devices": {
+      "description": "List of configurations of devices to be created",
+      "items": {
+       "$ref": "#/components/schemas/v202504beta2DeviceConcise"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "devices"
+    ],
+    "title": "CreateDevicesRequest",
+    "type": "object"
+   },
+   "v202504beta2CreateDevicesResponse": {
+    "properties": {
+     "devices": {
+      "description": "List of configurations of newly created devices",
+      "items": {
+       "$ref": "#/components/schemas/v202504beta2DeviceDetailed"
+      },
+      "type": "array"
+     },
+     "failedDevices": {
+      "description": "List of names of devices that failed to be created",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "title": "CreateDevicesResponse",
+    "type": "object"
+   },
+   "v202504beta2CustomColumnData": {
+    "properties": {
+     "colName": {
+      "description": "Column name",
+      "type": "string"
+     },
+     "colType": {
+      "description": "Column type",
+      "type": "string"
+     },
+     "description": {
+      "description": "Description",
+      "type": "string"
+     },
+     "deviceId": {
+      "description": "Device ID",
+      "type": "string"
+     },
+     "deviceType": {
+      "description": "Device type",
+      "type": "string"
+     },
+     "fieldId": {
+      "description": "Field ID",
+      "type": "string"
+     }
+    },
+    "title": "CustomColumnData",
+    "type": "object"
+   },
+   "v202504beta2DeleteDeviceResponse": {
+    "title": "DeleteDeviceResponse",
+    "type": "object"
+   },
+   "v202504beta2DeleteDevicesRequest": {
+    "properties": {
+     "ids": {
+      "description": "List of IDs of devices to be deleted",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "ids"
+    ],
+    "title": "DeleteDevicesRequest",
+    "type": "object"
+   },
+   "v202504beta2DeleteDevicesResponse": {
+    "properties": {
+     "failedDevices": {
+      "description": "List of IDs of devices that failed to be deleted",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "title": "DeleteDevicesResponse",
+    "type": "object"
+   },
+   "v202504beta2DeviceConcise": {
+    "properties": {
+     "cdnAttr": {
+      "description": "CDN attributes (cdn_attr) - If this is a DNS server, you can contribute its queries to Kentik's CDN attribution database. Valid values: \"Y\" or \"N\". ** cdn_attr is required when the device subtype's parent type is \"host-nprobe-dns-www\"",
+      "type": "string"
+     },
+     "deviceAlert": {
+      "description": "Device alert - The device alert endpoint URL.",
+      "type": "string"
+     },
+     "deviceBgpCredentialName": {
+      "description": "BGP Credential Name (device_bgp_credential_name) - Unsupported Field. Use device_bgp_password instead.",
+      "type": "string"
+     },
+     "deviceBgpFlowspec": {
+      "description": "BGP Flowspec Compatibility (device_bgp_flowspec) - Toggle BGP Flowspec Compatibility for device.",
+      "type": "boolean"
+     },
+     "deviceBgpNeighborAsn": {
+      "description": "Your ASN (device_bgp_neighbor_asn) - The valid AS number (ASN) of the autonomous system that this device belongs to. ** device_bgp_neighbor_asn is required when device_bgp_type is set to \"device\"",
+      "type": "string"
+     },
+     "deviceBgpNeighborIp": {
+      "description": "Your IPv4 peering address (device_bgp_neighbor_ip) - A valid IPv4 address to use for peering with the device. ** An IPv4 and/or IPv6 peering address is required when device_bgp_type is set to \"device\"",
+      "type": "string"
+     },
+     "deviceBgpNeighborIp6": {
+      "description": "Your IPv6 peering address (device_bgp_neighbor_ip6) - A valid IPv6 address to use for peering with the device. ** An IPv4 and/or IPv6 peering address is required when device_bgp_type is set to \"device\"",
+      "type": "string"
+     },
+     "deviceBgpPassword": {
+      "description": "BGP md5 password (device_bgp_password) - Optional BGP MD5 password (shared authentication password for BGP peering). Valid characters: printable ASCII excluding space and question mark. Length: 32. device_bgp_password is optional when device_bgp_type is set to \"device\"",
+      "type": "string"
+     },
+     "deviceBgpType": {
+      "description": "BGP (device_bgp_type) - Device bgp type. Valid values: \"none\" (use generic IP/ASN mapping), \"device\" (peer with the device itself), \"other_device\" (share routing table of existing peered device)",
+      "type": "string"
+     },
+     "deviceDescription": {
+      "description": "Description (device_description) - The device description. Valid characters: any. Length: max=128.",
+      "type": "string"
+     },
+     "deviceName": {
+      "description": "Device name (device_name) - The name of the device. Valid characters: alphanumeric and underscores. Length: min=4, max=60.",
+      "type": "string"
+     },
+     "deviceSampleRate": {
+      "description": "Sample rate (device_sample_rate) - The rate at which the device is sampling flows. Valid values: integer bigger than 1. Recommended rate varies depending on flow volume; see https://kb.kentik.com/Ab02.htm#Ab02-Flow_Sampling. ** device_sample_rate is required when the device subtype's parent type is \"router\"",
+      "format": "double",
+      "type": "number"
+     },
+     "deviceSnmpCommunity": {
+      "description": "SNMP community (device_snmp_community) - The SNMP community to use when polling the device. device_snmp_community is ignored unless the device subtype's parent type is \"router\"",
+      "type": "string"
+     },
+     "deviceSnmpIp": {
+      "description": "Device SNMP IP (device_snmp_ip) - The SNMP IP to use when polling the device. device_snmp_ip is ignored unless the device subtype's parent type is \"router\"",
+      "type": "string"
+     },
+     "deviceSnmpV3Conf": {
+      "$ref": "#/components/schemas/v202504beta2DeviceSnmpV3Conf"
+     },
+     "deviceSubtype": {
+      "description": "Device subtype (device_subtype) - The device subtype.",
+      "type": "string"
+     },
+     "flowSnmpCredentialName": {
+      "description": "Snmp Credential Name (flow_snmp_credential_name) - Optional Credential Name (Credential for Flow Snmp peering). Valid characters: alphanumeric. Length: 32.",
+      "type": "string"
+     },
+     "id": {
+      "description": "System generated unique identifier",
+      "title": "id",
+      "type": "string"
+     },
+     "minimizeSnmp": {
+      "description": "SNMP polling (minimize_snmp) - The interval at which SNMP will be polled. If \"false\" (Standard), interface counter will be polled every 10 minutes and interface description every 30 minutes. If \"true\" (Minimum) (Minimum), interface counter won't be polled and interface description will be polled every 6 hours. ** minimize_snmp is required when the device subtype's parent type is \"router\"",
+      "type": "boolean"
+     },
+     "monitoringTemplateId": {
+      "description": "Monitoring template - The ID of the monitoring template assigned to this device.",
+      "format": "int64",
+      "type": "integer"
+     },
+     "nms": {
+      "$ref": "#/components/schemas/v202504beta2DeviceNmsConfig"
+     },
+     "planId": {
+      "description": "Plan (plan_id) - The ID of the plan to which this device is assigned. Available plan(s) can be found via the Plans API. Valid value: integer.",
+      "format": "int64",
+      "type": "integer"
+     },
+     "sendingIps": {
+      "description": "Device ip (sending_ips) - Array containing one or more IP address(es), from which the device is sending flow. ** sending_ips is required when the device subtype's parent type is \"router\"",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "siteId": {
+      "description": "Site (site_id) - The ID of the site (if any) to which this device is assigned. Site IDs are system generated when a site is created. Valid value: integer.",
+      "format": "int64",
+      "type": "integer"
+     },
+     "useBgpDeviceId": {
+      "description": "Select master BGP device (use_bgp_device_id) - The ID of the device whose BGP table should be shared with this device. ** use_bgp_device_id is required when device_bgp_type is set to \"other_device\"). Valid value: a system-generated device_id",
+      "type": "string"
+     }
+    },
+    "title": "DeviceConcise",
+    "type": "object"
+   },
+   "v202504beta2DeviceDetailed": {
+    "properties": {
+     "allInterfaces": {
+      "description": "List of interfaces",
+      "items": {
+       "$ref": "#/components/schemas/v202504beta2Interface"
+      },
+      "type": "array"
+     },
+     "bgpDisabledReason": {
+      "description": "BGP disabled reason",
+      "type": "string"
+     },
+     "bgpDisabledReasonOther": {
+      "description": "BGP disabled reason other",
+      "type": "string"
+     },
+     "bgpLookupStrategy": {
+      "description": "BGP lookup strategy",
+      "type": "string"
+     },
+     "bgpPeerIp4": {
+      "description": "BGP peer IP4",
+      "type": "string"
+     },
+     "bgpPeerIp6": {
+      "description": "BGP peer IP6",
+      "type": "string"
+     },
+     "cdnAttr": {
+      "description": "CDN attributes",
+      "type": "string"
+     },
+     "cloudExportId": {
+      "description": "Cloud export ID",
+      "type": "string"
+     },
+     "companyId": {
+      "description": "Company ID",
+      "type": "string"
+     },
+     "createdDate": {
+      "description": "Creation timestamp (UTC)",
+      "format": "date-time",
+      "type": "string"
+     },
+     "customColumnData": {
+      "description": "Custom column data",
+      "items": {
+       "$ref": "#/components/schemas/v202504beta2CustomColumnData"
+      },
+      "type": "array"
+     },
+     "customColumns": {
+      "description": "Custom columns",
+      "type": "string"
+     },
+     "deviceAgentType": {
+      "description": "Device agent type",
+      "type": "string"
+     },
+     "deviceAlert": {
+      "description": "Device alert",
+      "type": "string"
+     },
+     "deviceAlias": {
+      "description": "Device alias",
+      "type": "string"
+     },
+     "deviceBgpCredentialName": {
+      "description": "BGP Credential Name (device_bgp_credential_name) - Unsupported Field. Use device_bgp_password instead.",
+      "type": "string"
+     },
+     "deviceBgpFlowspec": {
+      "description": "Device BGP flowspec",
+      "type": "boolean"
+     },
+     "deviceBgpLabelUnicast": {
+      "description": "Device BGP label unicast",
+      "type": "boolean"
+     },
+     "deviceBgpNeighborAsn": {
+      "description": "Device BGP neighbor ASN",
+      "type": "string"
+     },
+     "deviceBgpNeighborIp": {
+      "description": "Device BGP neighbor IP",
+      "type": "string"
+     },
+     "deviceBgpNeighborIp6": {
+      "description": "Device BGP neighbor IP6",
+      "type": "string"
+     },
+     "deviceBgpPassword": {
+      "description": "Device BGP password",
+      "title": "Keeping these tokens so we can give the user a useful error.  They are removed from DeviceRequest",
+      "type": "string"
+     },
+     "deviceBgpType": {
+      "description": "Device BGP type",
+      "type": "string"
+     },
+     "deviceChfClientPort": {
+      "description": "Device CHF client port",
+      "type": "string"
+     },
+     "deviceChfClientProtocol": {
+      "description": "Device CHF client protocol",
+      "type": "string"
+     },
+     "deviceChfInterface": {
+      "description": "Device CHF interface",
+      "type": "string"
+     },
+     "deviceDescription": {
+      "description": "Device description",
+      "type": "string"
+     },
+     "deviceFlowType": {
+      "description": "Device flow type",
+      "type": "string"
+     },
+     "deviceGnmiV1Conf": {
+      "$ref": "#/components/schemas/v202504beta2GnmiV1Conf"
+     },
+     "deviceKproxy": {
+      "description": "Device KProxy",
+      "type": "string"
+     },
+     "deviceManufacturer": {
+      "description": "Device manufacturer",
+      "type": "string"
+     },
+     "deviceModelType": {
+      "description": "Device model type",
+      "type": "string"
+     },
+     "deviceName": {
+      "description": "Device name",
+      "type": "string"
+     },
+     "deviceProxyBgp": {
+      "description": "Device proxy BGP",
+      "type": "string"
+     },
+     "deviceProxyBgp6": {
+      "description": "Device proxy BGP6",
+      "type": "string"
+     },
+     "deviceSampleRate": {
+      "description": "Device sample rate",
+      "type": "string"
+     },
+     "deviceSnmpCommunity": {
+      "description": "Device SNMP community",
+      "title": "Keeping these tokens so we can give the user a useful error.  They are removed from DeviceRequest",
+      "type": "string"
+     },
+     "deviceSnmpIp": {
+      "description": "Device SNMP IP",
+      "type": "string"
+     },
+     "deviceSnmpV3Conf": {
+      "$ref": "#/components/schemas/v202504beta2DeviceSnmpV3Conf"
+     },
+     "deviceSnmpV3ConfEnabled": {
+      "description": "Device SNMP v3 configuration enabled",
+      "type": "boolean"
+     },
+     "deviceStatus": {
+      "description": "Device status",
+      "type": "string"
+     },
+     "deviceSubtype": {
+      "description": "Device subtype",
+      "type": "string"
+     },
+     "deviceType": {
+      "description": "Device type",
+      "type": "string"
+     },
+     "deviceVendorType": {
+      "description": "Device vendor type",
+      "type": "string"
+     },
+     "flowSnmpCredentialName": {
+      "description": "Snmp Credential Name (flow_snmp_credential_name) - Optional Credential Name (Credential for Flow Snmp peering). Valid characters: alphanumeric. Length: 32.",
+      "type": "string"
+     },
+     "id": {
+      "description": "System generated unique identifier",
+      "readOnly": true,
+      "type": "string"
+     },
+     "labels": {
+      "description": "List of labels",
+      "items": {
+       "$ref": "#/components/schemas/devicev202504beta2Label"
+      },
+      "type": "array"
+     },
+     "maxBigFlowRate": {
+      "description": "Max big flow rate",
+      "format": "int64",
+      "type": "integer"
+     },
+     "maxFlowRate": {
+      "description": "Max flow rate",
+      "format": "int64",
+      "type": "integer"
+     },
+     "maxInterface": {
+      "description": "Max interface",
+      "format": "int64",
+      "type": "integer"
+     },
+     "maxInterfaceCheck": {
+      "description": "Max interface check",
+      "format": "int64",
+      "type": "integer"
+     },
+     "minimizeSnmp": {
+      "description": "Minimize SNMP",
+      "type": "boolean"
+     },
+     "monitoringTemplateId": {
+      "description": "Monitoring template - The ID of the monitoring template assigned to this device.",
+      "format": "int64",
+      "type": "integer"
+     },
+     "nms": {
+      "$ref": "#/components/schemas/v202504beta2DeviceNmsConfig"
+     },
+     "osName": {
+      "description": "Operating system name",
+      "type": "string"
+     },
+     "osVersion": {
+      "description": "Operating system version",
+      "type": "string"
+     },
+     "plan": {
+      "$ref": "#/components/schemas/v202504beta2Plan"
+     },
+     "role": {
+      "description": "Role",
+      "type": "string"
+     },
+     "sendingIps": {
+      "description": "List of sending IPs",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "serialNumber": {
+      "description": "Serial number",
+      "type": "string"
+     },
+     "site": {
+      "$ref": "#/components/schemas/v202504beta2Site"
+     },
+     "snmpDisabledReason": {
+      "description": "SNMP disabled reason",
+      "type": "string"
+     },
+     "snmpDisabledReasonOther": {
+      "description": "SNMP disabled reason other",
+      "type": "string"
+     },
+     "snmpEnabled": {
+      "description": "SNMP enabled",
+      "type": "string"
+     },
+     "updatedDate": {
+      "description": "Last modification timestamp (UTC)",
+      "format": "date-time",
+      "type": "string"
+     },
+     "useAsnFromFlow": {
+      "description": "Use ASN from flow",
+      "type": "boolean"
+     },
+     "useBgpDeviceId": {
+      "description": "Use BGP device ID",
+      "type": "string"
+     }
+    },
+    "title": "DeviceDetailed",
+    "type": "object"
+   },
+   "v202504beta2DeviceNmsConfig": {
+    "properties": {
+     "agentId": {
+      "description": "ID of the agent that is monitoring this device.",
+      "type": "string"
+     },
+     "ipAddress": {
+      "description": "Local IP address of this device.",
+      "type": "string"
+     },
+     "snmp": {
+      "$ref": "#/components/schemas/v202504beta2DeviceNmsSnmpConfig"
+     },
+     "st": {
+      "$ref": "#/components/schemas/v202504beta2DeviceNmsStConfig"
+     }
+    },
+    "title": "DeviceNmsConfig",
+    "type": "object"
+   },
+   "v202504beta2DeviceNmsSnmpConfig": {
+    "properties": {
+     "credentialName": {
+      "description": "Name of the SNMP credentials from the credential vault.",
+      "type": "string"
+     },
+     "port": {
+      "description": "SNMP port, to override default of 161.",
+      "format": "int64",
+      "type": "integer"
+     },
+     "timeout": {
+      "description": "Timeout, to override default of 2s.",
+      "type": "string"
+     }
+    },
+    "title": "DeviceNmsSnmpConfig",
+    "type": "object"
+   },
+   "v202504beta2DeviceNmsStConfig": {
+    "properties": {
+     "credentialName": {
+      "description": "Name of the ST credentials from the credential vault.",
+      "type": "string"
+     },
+     "port": {
+      "description": "ST port, to override default of 6030.",
+      "format": "int64",
+      "type": "integer"
+     },
+     "secure": {
+      "description": "Use SSL to connect to this device.",
+      "type": "boolean"
+     },
+     "timeout": {
+      "description": "Timeout, to override default of 2s.",
+      "type": "string"
+     }
+    },
+    "title": "DeviceNmsStConfig",
+    "type": "object"
+   },
+   "v202504beta2DeviceQuery": {
+    "properties": {
+     "noCustomColumns": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "v202504beta2DeviceSnmpV3Conf": {
+    "properties": {
+     "authenticationPassphrase": {
+      "description": "Authentication Passphrase (authentication_passphrase) - the passphrase to use for SNMP v3 authentication protocol (required when AuthenticationProtocol not NoAuth)",
+      "type": "string"
+     },
+     "authenticationProtocol": {
+      "description": "Authentication Protocol (authentication_protocol) - the auth protocol to use via SNMP v3",
+      "type": "string"
+     },
+     "privacyPassphrase": {
+      "description": "Privacy Passphrase (privacy_passphrase) - the passphrase to use for SNMP v3 privacy protocol (required when PrivacyProtocol not NoPriv)",
+      "type": "string"
+     },
+     "privacyProtocol": {
+      "description": "Privacy Protocol (privacy_protocol) - the privacy protocol to use to authenticate via SNMP v3",
+      "type": "string"
+     },
+     "username": {
+      "description": "UserName (username) - the user name to use to authenticate via SNMP v3. ** UserName is required when device_snmp_v3_conf is not null",
+      "type": "string"
+     }
+    },
+    "title": "DeviceSnmpV3Conf",
+    "type": "object"
+   },
+   "v202504beta2DeviceView": {
+    "default": "DEVICE_VIEW_UNSPECIFIED",
+    "description": "DeviceView specifies the amount of detail to return for each device\nin a ListDevices response.\n\n - DEVICE_VIEW_UNSPECIFIED: When unspecified, defaults to FULL for backward compatibility.\n - DEVICE_VIEW_FULL: Returns the full device configuration with all fields populated.\n - DEVICE_VIEW_BASIC: Returns only basic device information: id, device_name, device_status.\n - DEVICE_VIEW_ID_ONLY: Returns only device IDs.",
+    "enum": [
+     "DEVICE_VIEW_UNSPECIFIED",
+     "DEVICE_VIEW_FULL",
+     "DEVICE_VIEW_BASIC",
+     "DEVICE_VIEW_ID_ONLY"
+    ],
+    "type": "string"
+   },
+   "v202504beta2GetDeviceByNameResponse": {
+    "properties": {
+     "device": {
+      "$ref": "#/components/schemas/v202504beta2DeviceDetailed"
+     }
+    },
+    "title": "GetDeviceByNameResponse",
+    "type": "object"
+   },
+   "v202504beta2GetDeviceResponse": {
+    "properties": {
+     "device": {
+      "$ref": "#/components/schemas/v202504beta2DeviceDetailed"
+     }
+    },
+    "title": "GetDeviceResponse",
+    "type": "object"
+   },
+   "v202504beta2GnmiV1Conf": {
+    "properties": {
+     "dialoutServer": {
+      "description": "Dialout server",
+      "type": "string"
+     }
+    },
+    "title": "GnmiV1Conf",
+    "type": "object"
+   },
+   "v202504beta2Interface": {
+    "properties": {
+     "connectivityType": {
+      "description": "Connectivity type",
+      "type": "string"
+     },
+     "deviceId": {
+      "description": "Device ID",
+      "type": "string"
+     },
+     "initialSnmpSpeed": {
+      "description": "Initial SNMP speed",
+      "type": "string"
+     },
+     "interfaceDescription": {
+      "description": "Interface description",
+      "type": "string"
+     },
+     "networkBoundary": {
+      "description": "Network boundary",
+      "type": "string"
+     },
+     "provider": {
+      "description": "Provider",
+      "type": "string"
+     },
+     "snmpAlias": {
+      "description": "SNMP alias",
+      "type": "string"
+     },
+     "snmpId": {
+      "description": "SNMP ID",
+      "type": "string"
+     },
+     "snmpSpeed": {
+      "description": "SNMP speed",
+      "type": "string"
+     }
+    },
+    "title": "Interface",
+    "type": "object"
+   },
+   "v202504beta2LabelConcise": {
+    "properties": {
+     "id": {
+      "description": "Label ID",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "title": "LabelConcise",
+    "type": "object"
+   },
+   "v202504beta2ListDevicesResponse": {
+    "properties": {
+     "devices": {
+      "description": "List of configurations of devices",
+      "items": {
+       "$ref": "#/components/schemas/v202504beta2DeviceDetailed"
+      },
+      "type": "array"
+     },
+     "invalidCount": {
+      "description": "Number of invalid entries encountered while collecting data",
+      "format": "int64",
+      "type": "integer"
+     }
+    },
+    "title": "ListDevicesResponse",
+    "type": "object"
+   },
+   "v202504beta2Plan": {
+    "properties": {
+     "active": {
+      "description": "Plan Status",
+      "type": "boolean"
+     },
+     "bgp": {
+      "description": "BGP enabled",
+      "type": "boolean"
+     },
+     "cdate": {
+      "description": "Created Date",
+      "format": "date-time",
+      "type": "string"
+     },
+     "companyId": {
+      "description": "Company ID",
+      "type": "string"
+     },
+     "description": {
+      "description": "Plan Description",
+      "type": "string"
+     },
+     "deviceTypes": {
+      "description": "Device Types",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "devices": {
+      "description": "Devices",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "edate": {
+      "description": "Updated Data",
+      "format": "date-time",
+      "type": "string"
+     },
+     "fastRetention": {
+      "description": "Fast Rention in days",
+      "format": "int64",
+      "type": "integer"
+     },
+     "fullRetention": {
+      "description": "Full Retention in days",
+      "format": "int64",
+      "type": "integer"
+     },
+     "id": {
+      "description": "Plan ID",
+      "type": "string"
+     },
+     "maxBigdataFps": {
+      "description": "Max data FPS",
+      "format": "int64",
+      "type": "integer"
+     },
+     "maxDevices": {
+      "description": "Max Device",
+      "format": "int64",
+      "type": "integer"
+     },
+     "maxFps": {
+      "description": "Max FPS",
+      "format": "int64",
+      "type": "integer"
+     },
+     "metadata": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Plan Metadata",
+      "type": "object"
+     },
+     "name": {
+      "description": "Plan name",
+      "type": "string"
+     }
+    },
+    "title": "Plan",
+    "type": "object"
+   },
+   "v202504beta2Site": {
+    "properties": {
+     "companyId": {
+      "description": "Company ID",
+      "type": "string"
+     },
+     "id": {
+      "description": "Site ID",
+      "type": "string"
+     },
+     "lat": {
+      "description": "Site latitude",
+      "format": "double",
+      "type": "number"
+     },
+     "lon": {
+      "description": "Site longitude",
+      "format": "double",
+      "type": "number"
+     },
+     "siteName": {
+      "description": "Site name",
+      "type": "string"
+     }
+    },
+    "title": "Site",
+    "type": "object"
+   },
+   "v202504beta2UpdateDeviceLabelsResponse": {
+    "properties": {
+     "device": {
+      "$ref": "#/components/schemas/v202504beta2DeviceDetailed"
+     }
+    },
+    "title": "UpdateDeviceLabelsResponse",
+    "type": "object"
+   },
+   "v202504beta2UpdateDeviceResponse": {
+    "properties": {
+     "device": {
+      "$ref": "#/components/schemas/v202504beta2DeviceDetailed"
+     }
+    },
+    "title": "UpdateDeviceResponse",
+    "type": "object"
+   },
+   "v202504beta2UpdateDevicesRequest": {
+    "properties": {
+     "devices": {
+      "description": "List of configurations of devices to be updated",
+      "items": {
+       "$ref": "#/components/schemas/v202504beta2DeviceConcise"
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "devices"
+    ],
+    "title": "UpdateDevicesRequest",
+    "type": "object"
+   },
+   "v202504beta2UpdateDevicesResponse": {
+    "properties": {
+     "devices": {
+      "description": "List of configurations of updated devices",
+      "items": {
+       "$ref": "#/components/schemas/v202504beta2DeviceDetailed"
+      },
+      "type": "array"
+     },
+     "failedDevices": {
+      "description": "List of IDs of devices that failed to be updated",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "title": "UpdateDevicesResponse",
+    "type": "object"
+   }
+  },
+  "label": {
+   "LabelServiceUpdateLabelBody": {
+    "properties": {
+     "label": {
+      "properties": {
+       "cdate": {
+        "description": "Creation timestamp (UTC)",
+        "format": "date-time",
+        "readOnly": true,
+        "type": "string"
+       },
+       "color": {
+        "description": "[Hexadecimal code of the color](https://www.color-hex.com/) of the label text background in the portal",
+        "type": "string"
+       },
+       "description": {
+        "description": "Optional description of the label, visible only in API responses",
+        "type": "string"
+       },
+       "edate": {
+        "description": "Last modification timestamp (UTC)",
+        "format": "date-time",
+        "readOnly": true,
+        "type": "string"
+       },
+       "name": {
+        "description": "Label text visible in listing of configuration of objects to which it has been applied",
+        "type": "string"
+       }
+      },
+      "title": "Label",
+      "type": "object"
+     }
+    },
+    "required": [
+     "name",
+     "label"
+    ],
+    "title": "UpdateLabelRequest",
+    "type": "object"
+   },
+   "labelv202210Label": {
+    "properties": {
+     "cdate": {
+      "description": "Creation timestamp (UTC)",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "color": {
+      "description": "[Hexadecimal code of the color](https://www.color-hex.com/) of the label text background in the portal",
+      "type": "string"
+     },
+     "description": {
+      "description": "Optional description of the label, visible only in API responses",
+      "type": "string"
+     },
+     "edate": {
+      "description": "Last modification timestamp (UTC)",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "description": "Unique system assigned identifier of the label",
+      "readOnly": true,
+      "type": "string"
+     },
+     "name": {
+      "description": "Label text visible in listing of configuration of objects to which it has been applied",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "Label",
+    "type": "object"
+   },
+   "protobufAny": {
+    "additionalProperties": {},
+    "properties": {
+     "@type": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "rpcStatus": {
+    "properties": {
+     "code": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "details": {
+      "items": {
+       "$ref": "#/components/schemas/protobufAny"
+      },
+      "type": "array"
+     },
+     "message": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "v202210CreateLabelRequest": {
+    "properties": {
+     "label": {
+      "$ref": "#/components/schemas/labelv202210Label"
+     }
+    },
+    "required": [
+     "label"
+    ],
+    "title": "CreateLabelRequest",
+    "type": "object"
+   },
+   "v202210CreateLabelResponse": {
+    "properties": {
+     "label": {
+      "$ref": "#/components/schemas/labelv202210Label"
+     }
+    },
+    "title": "CreateLabelResponse",
+    "type": "object"
+   },
+   "v202210DeleteLabelResponse": {
+    "title": "DeleteLabelResponse",
+    "type": "object"
+   },
+   "v202210ListLabelsResponse": {
+    "properties": {
+     "invalidCount": {
+      "description": "Number of invalid entries encountered while collecting data (should be always 0)",
+      "format": "int32",
+      "type": "integer"
+     },
+     "labels": {
+      "description": "List of configured labels",
+      "items": {
+       "$ref": "#/components/schemas/labelv202210Label"
+      },
+      "readOnly": true,
+      "type": "array"
+     }
+    },
+    "title": "ListLabelsResponse",
+    "type": "object"
+   },
+   "v202210UpdateLabelResponse": {
+    "properties": {
+     "label": {
+      "$ref": "#/components/schemas/labelv202210Label"
+     }
+    },
+    "title": "UpdateLabelResponse",
+    "type": "object"
+   }
+  },
+  "site": {
+   "SiteServiceUpdateSiteBody": {
+    "properties": {
+     "site": {
+      "properties": {
+       "addressClassification": {
+        "$ref": "#/components/schemas/v202509SiteIpAddressClassification"
+       },
+       "architecture": {
+        "description": "Logical network topology/architecture",
+        "items": {
+         "$ref": "#/components/schemas/v202509LayerSet"
+        },
+        "type": "array"
+       },
+       "lat": {
+        "description": "Latitude (signed decimal degrees)",
+        "format": "double",
+        "type": "number"
+       },
+       "lon": {
+        "description": "Longitude (signed decimal degrees)",
+        "format": "double",
+        "type": "number"
+       },
+       "peeringdbSiteMapping": {
+        "description": "List of PeeringDB site mappings associated with this site",
+        "items": {
+         "$ref": "#/components/schemas/v202509PeeringDBSiteMapping"
+        },
+        "type": "array"
+       },
+       "postalAddress": {
+        "$ref": "#/components/schemas/v202509PostalAddress"
+       },
+       "siteMarket": {
+        "$ref": "#/components/schemas/v202509SiteMarket"
+       },
+       "title": {
+        "description": "User selected title/name",
+        "type": "string"
+       },
+       "type": {
+        "$ref": "#/components/schemas/v202509SiteType"
+       }
+      },
+      "title": "Site",
+      "type": "object"
+     }
+    },
+    "required": [
+     "title",
+     "type",
+     "site"
+    ],
+    "title": "UpdateSiteRequest",
+    "type": "object"
+   },
+   "SiteServiceUpdateSiteMarketBody": {
+    "properties": {
+     "siteMarket": {
+      "properties": {
+       "cdate": {
+        "description": "Creation timestamp (UTC)",
+        "format": "date-time",
+        "readOnly": true,
+        "type": "string"
+       },
+       "description": {
+        "description": "Free-form description",
+        "type": "string"
+       },
+       "edate": {
+        "description": "Last modification timestamp (UTC)",
+        "format": "date-time",
+        "readOnly": true,
+        "type": "string"
+       },
+       "name": {
+        "description": "User selected unique name",
+        "type": "string"
+       },
+       "numberOfSites": {
+        "description": "Number of sites in this market",
+        "format": "int64",
+        "readOnly": true,
+        "type": "integer"
+       }
+      },
+      "title": "SiteMarket",
+      "type": "object"
+     }
+    },
+    "required": [
+     "name",
+     "siteMarket"
+    ],
+    "title": "UpdateSiteMarketRequest",
+    "type": "object"
+   },
+   "protobufAny": {
+    "additionalProperties": {},
+    "properties": {
+     "@type": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "rpcStatus": {
+    "properties": {
+     "code": {
+      "format": "int32",
+      "type": "integer"
+     },
+     "details": {
+      "items": {
+       "$ref": "#/components/schemas/protobufAny"
+      },
+      "type": "array"
+     },
+     "message": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "v202509CreateSiteMarketRequest": {
+    "properties": {
+     "siteMarket": {
+      "$ref": "#/components/schemas/v202509SiteMarket"
+     }
+    },
+    "required": [
+     "siteMarket"
+    ],
+    "title": "CreateSiteMarketRequest",
+    "type": "object"
+   },
+   "v202509CreateSiteMarketResponse": {
+    "properties": {
+     "siteMarket": {
+      "$ref": "#/components/schemas/v202509SiteMarket"
+     }
+    },
+    "title": "CreateSiteMarketResponse",
+    "type": "object"
+   },
+   "v202509CreateSiteRequest": {
+    "properties": {
+     "site": {
+      "$ref": "#/components/schemas/v202509Site"
+     }
+    },
+    "required": [
+     "site"
+    ],
+    "title": "CreateSiteRequest",
+    "type": "object"
+   },
+   "v202509CreateSiteResponse": {
+    "properties": {
+     "site": {
+      "$ref": "#/components/schemas/v202509Site"
+     }
+    },
+    "title": "CreateSiteResponse",
+    "type": "object"
+   },
+   "v202509DeleteSiteMarketResponse": {
+    "title": "DeleteSiteMarketResponse",
+    "type": "object"
+   },
+   "v202509DeleteSiteResponse": {
+    "title": "DeleteSiteResponse",
+    "type": "object"
+   },
+   "v202509GetSiteMarketResponse": {
+    "properties": {
+     "siteMarket": {
+      "$ref": "#/components/schemas/v202509SiteMarket"
+     }
+    },
+    "title": "GetSiteMarketResponse",
+    "type": "object"
+   },
+   "v202509GetSiteResponse": {
+    "properties": {
+     "site": {
+      "$ref": "#/components/schemas/v202509Site"
+     }
+    },
+    "title": "GetSiteResponse",
+    "type": "object"
+   },
+   "v202509Layer": {
+    "properties": {
+     "deviceIds": {
+      "description": "IDs of devices that are deemed to be part of the network layer",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "name": {
+      "description": "Name of the network layer",
+      "type": "string"
+     }
+    },
+    "title": "Layer",
+    "type": "object"
+   },
+   "v202509LayerSet": {
+    "properties": {
+     "layers": {
+      "description": "List of parallel network layers",
+      "items": {
+       "$ref": "#/components/schemas/v202509Layer"
+      },
+      "type": "array"
+     }
+    },
+    "title": "LayerSet",
+    "type": "object"
+   },
+   "v202509ListSiteMarketsResponse": {
+    "properties": {
+     "invalidCount": {
+      "description": "Number of invalid entries encountered while collecting data",
+      "format": "int64",
+      "type": "integer"
+     },
+     "siteMarkets": {
+      "description": "List of configurations of requested site markets",
+      "items": {
+       "$ref": "#/components/schemas/v202509SiteMarket"
+      },
+      "type": "array"
+     }
+    },
+    "title": "ListSiteMarketsResponse",
+    "type": "object"
+   },
+   "v202509ListSitesResponse": {
+    "properties": {
+     "invalidCount": {
+      "description": "Number of invalid entries encountered while collecting data",
+      "format": "int64",
+      "type": "integer"
+     },
+     "sites": {
+      "description": "List of configurations of requested sites",
+      "items": {
+       "$ref": "#/components/schemas/v202509Site"
+      },
+      "type": "array"
+     }
+    },
+    "title": "ListSitesResponse",
+    "type": "object"
+   },
+   "v202509PeeringDBSiteMapping": {
+    "properties": {
+     "cdate": {
+      "description": "Creation timestamp (UTC)",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "companyId": {
+      "description": "Company ID",
+      "type": "string"
+     },
+     "edate": {
+      "description": "Last modification timestamp (UTC)",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "description": "Mapping row ID in responses. For legacy create and update requests, this is treated as the PeeringDB facility ID when peeringdbFacId is omitted.",
+      "type": "string"
+     },
+     "peeringdbFacId": {
+      "description": "PeeringDB facility ID. On create or update, this takes precedence over id; provide this field or the legacy id field.",
+      "type": "string"
+     },
+     "siteId": {
+      "description": "Kentik site ID",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "v202509PostalAddress": {
+    "properties": {
+     "address": {
+      "description": "Street address",
+      "type": "string"
+     },
+     "city": {
+      "description": "City (full name)",
+      "type": "string"
+     },
+     "country": {
+      "description": "Country (full name or country code)",
+      "type": "string"
+     },
+     "postalCode": {
+      "description": "Country specific postal code",
+      "type": "string"
+     },
+     "region": {
+      "description": "Geographical region",
+      "type": "string"
+     }
+    },
+    "required": [
+     "address",
+     "city",
+     "country"
+    ],
+    "title": "PostalAddress",
+    "type": "object"
+   },
+   "v202509Site": {
+    "properties": {
+     "addressClassification": {
+      "$ref": "#/components/schemas/v202509SiteIpAddressClassification"
+     },
+     "architecture": {
+      "description": "Logical network topology/architecture",
+      "items": {
+       "$ref": "#/components/schemas/v202509LayerSet"
+      },
+      "type": "array"
+     },
+     "id": {
+      "description": "System generated unique identifier",
+      "readOnly": true,
+      "type": "string"
+     },
+     "lat": {
+      "description": "Latitude (signed decimal degrees)",
+      "format": "double",
+      "type": "number"
+     },
+     "lon": {
+      "description": "Longitude (signed decimal degrees)",
+      "format": "double",
+      "type": "number"
+     },
+     "peeringdbSiteMapping": {
+      "description": "List of PeeringDB site mappings associated with this site",
+      "items": {
+       "$ref": "#/components/schemas/v202509PeeringDBSiteMapping"
+      },
+      "type": "array"
+     },
+     "postalAddress": {
+      "$ref": "#/components/schemas/v202509PostalAddress"
+     },
+     "siteMarket": {
+      "$ref": "#/components/schemas/v202509SiteMarket"
+     },
+     "title": {
+      "description": "User selected title/name",
+      "type": "string"
+     },
+     "type": {
+      "$ref": "#/components/schemas/v202509SiteType"
+     }
+    },
+    "required": [
+     "title",
+     "type"
+    ],
+    "title": "Site",
+    "type": "object"
+   },
+   "v202509SiteIpAddressClassification": {
+    "properties": {
+     "infrastructureNetworks": {
+      "description": "List of IP address prefixes (in standard CIDR notation) used in infrastructure networks",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "otherNetworks": {
+      "description": "List of IP address prefixes (in standard CIDR notation) used in other networks",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "userAccessNetworks": {
+      "description": "List of IP address prefixes (in standard CIDR notation) used in access networks",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     }
+    },
+    "title": "SiteIpAddressClassification",
+    "type": "object"
+   },
+   "v202509SiteMarket": {
+    "properties": {
+     "cdate": {
+      "description": "Creation timestamp (UTC)",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "description": {
+      "description": "Free-form description",
+      "type": "string"
+     },
+     "edate": {
+      "description": "Last modification timestamp (UTC)",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "description": "System generated unique identifier",
+      "readOnly": true,
+      "type": "string"
+     },
+     "name": {
+      "description": "User selected unique name",
+      "type": "string"
+     },
+     "numberOfSites": {
+      "description": "Number of sites in this market",
+      "format": "int64",
+      "readOnly": true,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "title": "SiteMarket",
+    "type": "object"
+   },
+   "v202509SiteType": {
+    "default": "SITE_TYPE_UNSPECIFIED",
+    "description": "- SITE_TYPE_UNSPECIFIED: Invalid value.\n - SITE_TYPE_DATA_CENTER: Data center site type.\n - SITE_TYPE_CLOUD: Cloud site type.\n - SITE_TYPE_BRANCH: Branch office site type.\n - SITE_TYPE_CONNECTIVITY: Connectivity/PoP site type.\n - SITE_TYPE_CUSTOMER: Customer/partner site type.\n - SITE_TYPE_OTHER: Other site type.",
+    "enum": [
+     "SITE_TYPE_UNSPECIFIED",
+     "SITE_TYPE_DATA_CENTER",
+     "SITE_TYPE_CLOUD",
+     "SITE_TYPE_BRANCH",
+     "SITE_TYPE_CONNECTIVITY",
+     "SITE_TYPE_CUSTOMER",
+     "SITE_TYPE_OTHER"
+    ],
+    "title": "SiteType",
+    "type": "string"
+   },
+   "v202509UpdateSiteMarketResponse": {
+    "properties": {
+     "siteMarket": {
+      "$ref": "#/components/schemas/v202509SiteMarket"
+     }
+    },
+    "title": "UpdateSiteMarketResponse",
+    "type": "object"
+   },
+   "v202509UpdateSiteResponse": {
+    "properties": {
+     "site": {
+      "$ref": "#/components/schemas/v202509Site"
+     }
+    },
+    "title": "UpdateSiteResponse",
+    "type": "object"
+   }
+  }
+ },
+ "roots": {
+  "device.create": [
+   "device",
+   "v202504beta2CreateDeviceRequest"
+  ],
+  "device.labels": [
+   "device",
+   "DeviceServiceUpdateDeviceLabelsBody"
+  ],
+  "device.update": [
+   "device",
+   "DeviceServiceUpdateDeviceBody"
+  ],
+  "label.create": [
+   "label",
+   "v202210CreateLabelRequest"
+  ],
+  "site.create": [
+   "site",
+   "v202509CreateSiteRequest"
+  ]
+ }
+}
